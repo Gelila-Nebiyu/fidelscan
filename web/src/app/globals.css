@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Palette: ink on cool paper. Yellow is the highlighter, red the proofreader's pencil. */
+:root {
+  --paper: #eef1f5;
+  --surface: #ffffff;
+  --ink: #12203a;
+  --ink-2: #4a566e;
+  --line: rgb(18 32 58 / 0.16);
+  --mark: #ffe17a;
+  --pencil: #c8372d;
+  --good: #1b7a4b;
+  --color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1526;
+    --surface: #17203a;
+    --ink: #e9edf6;
+    --ink-2: #a6b0c6;
+    --line: rgb(233 237 246 / 0.18);
+    --mark: #6b5a10;
+    --pencil: #ff8077;
+    --good: #5ad08f;
+    --color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, "Noto Sans Ethiopic", sans-serif;
+  --font-geez: "Noto Serif Ethiopic", "Nyala", serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-pencil: var(--pencil);
+  --color-good: var(--good);
+}
+
+html { color-scheme: var(--color-scheme); }
+body { @apply bg-paper font-sans text-ink antialiased; font-size: 1rem; line-height: 1.55; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+/* Amharic needs more air than Latin text */
+.geez { font-family: var(--font-geez); line-height: 1.95; }
+
+/* The drop area looks like ruled notebook paper */
+.ruled {
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px);
+  line-height: 34px; /* text sits on the rules, one line per row */
+}
+
+/* A scan line that sweeps over the uploaded photo while it is being read */
+@keyframes sweep { from { top: 0; } to { top: calc(100% - 3px); } }
+.sweep { position: absolute; left: 0; right: 0; height: 3px; background: var(--pencil); animation: sweep 1.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; top: 50%; } }
+
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
